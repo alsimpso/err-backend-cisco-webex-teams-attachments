@@ -70,14 +70,14 @@ Using the Quick Start method, here is how you would introduce your own simple co
 If you want to set up your own custom bot, you can follow the instructions below.
 
 ```
-git clone https://github.com/marksull/err-backend-cisco-webex-teams.git
+git clone https://github.com/alsimpso/err-backend-cisco-webex-teams-attachments.git
 ```
 
 To your errbot config.py file add the following:
 
 ```
 BACKEND = 'CiscoWebexTeams'
-BOT_EXTRA_BACKEND_DIR = '/path_to/err-backend-cisco-webex-teams'
+BOT_EXTRA_BACKEND_DIR = '/path_to/err-backend-cisco-webex-teams-attachments'
 ```
 
 ## Bot Configuration
