@@ -23,7 +23,7 @@ being added to WebexPythonSDK, this backend has been updated to use WebexPythonS
 The quickest way to get started is to use Docker to build the image and run the preconfigured container.
 
 1) Create a new bot here (if required) and note the token : https://developer.webex.com/my-apps/new/bot 
-2) Clone this repo: `git clone https://github.com/marksull/err-backend-cisco-webex-teams.git`
+2) Clone this repo: `git clone https://github.com/alsimpso/err-backend-cisco-webex-teams-attachments.git`
 3) From the cloned repo directory, copy the `.env` file to `.env.local` and update the environment variables in `.env.local`
 4) From the cloned repo directory, build and run the Docker image: `make build_run`
 
@@ -182,3 +182,14 @@ I unrestrainedly plagiarized from most of the already existing err backends and 
 ## Contributing
 
 Happy to accept Pull Requests
+
+## Attachment support in this maintained copy
+
+This repository preserves the original project history and attribution to [Mark Sullivan's upstream repository](https://github.com/marksull/err-backend-cisco-webex-teams). The original project files and license are retained.
+
+This copy adds incoming Webex file attachment support to the backend:
+
+- Handles Webex `share` activity events as message events and retrieves the associated message.
+- Copies the message's `files` attachment metadata into the Errbot message object so plugins can inspect incoming attachments.
+
+These changes were verified with file-bearing messages sent to a deployed Webex bot.

@@ -553,7 +553,8 @@ class CiscoWebexTeamsBackend(ErrBot):
         activity = message["data"]["activity"]
         new_message = None
 
-        if activity["verb"] == "post":
+        # File-bearing messages may arrive with the Webex "share" verb.
+        if activity["verb"] in ("post", "share"):
             new_message = self.webex_teams_api.messages.get(
                 self.build_hydra_id(activity["id"])
             )
@@ -686,6 +687,13 @@ class CiscoWebexTeamsBackend(ErrBot):
             parent=parent_id,
             extras={"roomType": message.roomType, "message_id": message.id},
         )
+        incoming_files = getattr(message, "files", None)
+        if incoming_files is not None and not isinstance(incoming_files, list):
+            if isinstance(incoming_files, tuple):
+                incoming_files = list(incoming_files)
+            else:
+                incoming_files = [incoming_files]
+        msg.files = incoming_files
         return msg
 
     def rooms(self):
